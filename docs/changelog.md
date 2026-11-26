@@ -128,8 +128,9 @@ Refer to [Cross-Highlighting](interactivity-highlight#special-__highlight-fields
 
 ### Bug Fixes
 
-- Turning cross-highlighting off now removes highlight fields from the dataset for every measure, including those with their own supporting-field configuration, such as from an imported template, a migrated visual, or edits in the Dataset settings. Your configuration is kept and applies again when you turn cross-highlighting back on [(#771)](https://github.com/deneb-viz/deneb/issues/771)
-- Hover text in the Spec editor no longer suggests a `markdownDescription` property at the root of a spec
+- Turning cross-highlighting off now removes highlight fields from the dataset for every measure, including those with their own supporting-field configuration, such as from an imported template, a migrated visual, or edits in the Dataset settings. Your configuration is kept and applies again when you turn cross-highlighting back on [(#771)](https://github.com/deneb-viz/deneb/issues/771).
+- If using advanced cross-filtering, the notification now displays the correct limit if setting yourself [(#817)](https://github.com/deneb-viz/deneb/issues/817).
+- Hover text in the Spec editor no longer suggests a `markdownDescription` property at the root of a spec.
 
 ## 2.0.1 (2026-10-18)
 
