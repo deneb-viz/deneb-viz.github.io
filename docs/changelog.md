@@ -20,6 +20,7 @@ Deneb now renders these controls itself, in a **bindings pane** beside the chart
 
 - Controls match the look of Power BI: slider, checkbox, radio group, dropdown, text inputs and the browser's native color picker. Each signal is displayed on a separate row, with labels and controls lined up.
 - By default, the pane sits below the chart, and the chart is sized to the space remaining above it.
+- If a chart sets its own size and is smaller than the visual, a pane on the bottom or right edge sits directly after the chart, rather than at the far edge of the visual.
 - A toggle collapses the pane so the chart can use the full visual area if needed.
 - A bound value is now kept when the visual is resized or its data updates, whether or not continuous view is on. Before, it went back to the spec's default. Values still reset when the visual starts again, such as when a reader leaves the page and comes back.
 - A spec with no bound signals gets no pane, and no change in layout.
@@ -105,6 +106,47 @@ Nothing changes until you format a spec. The first time you do, expect a lot of 
 
 For more details, see [Formatting Your JSON](visual-editor#formatting-your-json).
 
+### WebGPU Renderer (Experimental)
+
+Until now, Deneb could draw your chart with either SVG or Canvas. This release adds a third render mode, **WebGPU (experimental)**, which draws with the device's graphics card using [vega-webgpu](https://github.com/vega/vega-webgpu).
+
+It's aimed at charts with many marks that redraw often, such as on hover, cross-highlighting, a bound slider, or pan and zoom:
+
+- Where there's no graphics card available, Deneb will draw with Canvas instead. This covers browsers without WebGPU support, virtual desktops without a GPU, and Power BI rendering a report for export (which isn't done on the user's machine).
+- **Scale to report zoom level** works as it does for Canvas, due to WebGPU output being rasterized in a similar way, and Power BI may be applying a non-100% zoom level to your page.
+
+SVG is still the default, so nothing changes for your visuals unless you select WebGPU. You'll find it under **Render mode** in the [**Project setup** pane](visual-editor#settings-pane), or in the [format pane](#interactivity-and-rendering-settings-in-the-format-pane).
+
+:::caution This is experimental
+
+WebGPU rendering may change between releases, as the library behind it is still new. Please test it with your own visuals before relying on it in a report.
+
+There's one [known issue](https://github.com/vega/vega-webgpu/issues/52): whenever a view is rebuilt, which by default is on every dataset update, the chart is empty for a moment (about 40ms) before it redraws. [Continuous view](dataset#continuous-view-data-patching) avoids this for the updates it can patch, but not for the first render. SVG and Canvas are not affected.
+
+:::
+
+For help with choosing a renderer, see [Performance Considerations](performance#webgpu-experimental).
+
+### Interactivity and Rendering Settings in the Format Pane
+
+The settings for interactivity and rendering used to live only in the Visual Editor's [**Project setup** pane](visual-editor#settings-pane). You can now also change them in Power BI's format pane, without opening the editor:
+
+- A new **Interactivity** card has the settings for tooltips, the context menu, cross-filtering and cross-highlighting.
+- The **Rendered visual** card has a new **Rendering** group at the top, with **Render mode** and **Scale to report zoom level**.
+
+Both places change the same saved properties, so a change made in one shows in the other.
+
+:::info How your existing visuals migrate
+
+Your existing settings are kept, and nothing moves in a saved report or template. The format pane's resets now cover these settings too:
+
+- **Reset to default** on the **Rendered visual** card also resets the render mode and scale to report zoom level.
+- **Reset all settings to default** also resets the interactivity settings.
+
+Resetting the **Interactivity** card leaves your specification and config in place.
+
+:::
+
 ### Cross-Highlight Comparator Changes
 
 2.0.1 fixed `__highlightStatus`, so it reports `off` for rows outside an active cross-highlight. 2.1 makes the matching fix to `__highlightComparator`:
@@ -121,6 +163,7 @@ Refer to [Cross-Highlighting](interactivity-highlight#special-__highlight-fields
 ### Vega Updates
 
 - Vega-Lite updated to **6.5.0** (from 6.4.3).
+- [vega-webgpu](https://github.com/vega/vega-webgpu) **2.0.4** added, for the experimental [WebGPU renderer](#webgpu-renderer-experimental).
 
 ### Build Security
 

@@ -15,9 +15,9 @@ The following page offers recommendations for maintaining optimal performance.
 
 ## Selection of Renderer
 
-You can specify the renderer to use [in the Settings panel of the Visual Editor](visual-editor#settings-pane).
+You can specify the renderer to use [in the Settings panel of the Visual Editor](visual-editor#settings-pane), or in the **Rendering** group of the **Rendered visual** card in Power BI's format pane.
 
-**SVG** is the default, which renders your specification using vector graphics. You can also select **Canvas**, which uses pixel graphics.
+**SVG** is the default, which renders your specification using vector graphics. You can also select **Canvas**, which uses pixel graphics, or [**WebGPU (experimental)**](#webgpu-experimental), which draws pixel graphics with the device's graphics card.
 
 - SVG is typically used for the lion's share of simple data visualizations and typically produces "clearer" output that scales well at a variety of sizes.
 
@@ -26,9 +26,23 @@ You can specify the renderer to use [in the Settings panel of the Visual Editor]
 - If you want to use SVG and you're working with a lot of data, consider if you can use elements that consolidate many data points into a single item on-screen, such as a `line` rather than a `point`, as this helps reduce the number of moving parts. Other techniques, such as binning or aggregation, can also help keep mark count down.
 
 - If you can't get around needing a lot of marks on screen, then Canvas is likely to be a better option, as it is optimized for this kind of scenario. However, bear in mind that Canvas does not scale as well as SVG and can look blurry at larger sizes.
-  - The [**Scale to report zoom level**](visual-editor#settings-pane) option in the Settings pane mitigates this by adjusting the canvas resolution to match the current report zoom (and editor preview zoom). It won't match SVG crispness, but it produces noticeably sharper output at higher zoom levels. It is off by default and only applies when Canvas is selected.
+  - The [**Scale to report zoom level**](visual-editor#settings-pane) option in the Settings pane mitigates this by adjusting the drawing resolution to match the current report zoom (and editor preview zoom). It won't match SVG crispness, but it produces noticeably sharper output at higher zoom levels. It is off by default and only applies when Canvas or WebGPU is selected.
 
 For more details on Canvas vs. SVG, [there's a great article here at CSS-Tricks](https://css-tricks.com/when-to-use-svg-vs-when-to-use-canvas) that consolidates a lot of useful info and summarizes a number of pros and cons.
+
+### WebGPU (Experimental)
+
+**WebGPU (experimental)** draws pixel graphics like Canvas, but with the device's graphics card. It can help when a chart has many marks and redraws often, such as on hover, cross-highlighting, a bound slider, or pan and zoom.
+
+- In our testing, a scatter plot with 10,000 to 30,000 points redrew about 3 times faster than with Canvas, and a heatmap 5 to 6 times faster. This was on one machine with a dedicated graphics card, and we haven't measured integrated laptop graphics yet.
+- Line charts were slower than with Canvas, and a chart with a few hundred marks redraws in under a millisecond either way. For these, SVG or Canvas is the better choice.
+- Where there's no graphics card available, Deneb will draw with Canvas instead. This covers browsers without WebGPU support, virtual desktops without a GPU, and Power BI rendering a report for export (which isn't done on the user's machine).
+- **Scale to report zoom level** works as it does for Canvas, due to WebGPU output being rasterized in a similar way, and Power BI may be applying a non-100% zoom level to your page.
+- Whenever a view is rebuilt, which by default is on every dataset update, the chart is empty for a moment (about 40ms) before it redraws. [Continuous view](dataset#continuous-view-data-patching) avoids this for the updates it can patch, as the existing view is kept. It doesn't help with the first render, or with datasets above its row threshold (5,000 rows at most), which covers many of the charts WebGPU suits best. SVG and Canvas are not affected.
+
+:::caution
+WebGPU rendering is experimental and may change between releases. Please test it with your own visuals before relying on it in a report.
+:::
 
 ## Applying Changes as You Type vs. Manually
 

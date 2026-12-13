@@ -96,6 +96,7 @@ By default, the pane sits below the chart, and the chart is sized to the space a
 - **Size.** The pane takes up to 40% of the visual by default: of its height on the top or bottom, or of its width on the left or right. If the controls need more room than that, the pane scrolls and the chart keeps the rest. You can change the share with [`maxSize`](#settings).
 - **Floating.** With [`float`](#settings) on, the pane sits over the chart on its edge instead of beside it, and the chart keeps the whole visual.
 - **Collapsing.** A toggle in the pane hides it and gives the chart the whole visual. When collapsed, a small button stays in the corner of the chart nearest the pane's edge, so a report reader can bring the controls back.
+- **Smaller charts.** If your chart sets its own size and is smaller than the visual, an expanded pane on the bottom or right edge sits directly after the chart instead of at the far edge of the visual, and follows the chart if it grows or shrinks. A floating pane, and the button for a collapsed pane, stay on the visual's edge.
 
 For example, here's a pane on the left edge, expanded and then collapsed:
 

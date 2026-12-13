@@ -249,17 +249,22 @@ A couple of things are worth noting about the compiled output:
 - The **Provider** section allows you to specify whether to use Vega or Vega-Lite for your Specification and Config.
   - Vega-Lite is much simpler for newcomers as it is much more concise and abstracts away a lot of the things that you would normally need to prescribe when using Vega.
   - Vega does provide a lot more in the way of control over your visualization at the cost of a higher learning curve.
+- The **Render mode** section specifies which renderer to use when compiling, parsing, and producing your design.
+  - _Canvas_ renders your design as pixel graphics.
+  - _SVG_ creates your design from vector graphics, resulting in a number of component elements within the visual to produce the output.
+  - _WebGPU (experimental)_ also renders your design as pixel graphics, but draws them with the device's graphics card. Where there isn't one available, such as in a report export, the visual draws with Canvas instead. This mode is experimental and may change between releases.
+  - Please refer to the [Performance Considerations](performance#selection-of-renderer) page for further details on potential risks and mitigation approaches when it comes to selecting a renderer.
+- **Scale to report zoom level** (off by default) can be enabled when Canvas or WebGPU is selected, to compensate for the blurriness pixel graphics produce at non-100% zoom.
+  - When enabled, Deneb multiplies the drawing resolution by the current report zoom level - and, when viewed in the editor, also by the [preview zoom level](#zoom-controls) - so the output stays sharper at higher zoom levels.
+  - This won't reach full SVG crispness, but it is a meaningful improvement.
+  - The toggle is disabled when SVG is selected.
 - The **Continuous view** section controls whether Deneb patches dataset updates into the existing Vega view rather than recompiling the specification from scratch each time.
   - Enabling the **Enable patching for hosted datasets** option lets the view stay durable across dataset updates (slicing, cross-filtering, etc.), preserving zoom/pan, signal values, and selection state. It is off by default and only applies when the updated dataset is within the configured **Row threshold for patching**. Refer to [Continuous View (Data Patching)](dataset#continuous-view-data-patching) for eligibility rules and caveats.
   - The section also displays whether patching is currently _active_ or _inactive_ for your dataset, so you can see at a glance whether updates are being patched or recompiled.
-- The **Render mode** section specifies whether to use either Vega's SVG renderer or Canvas renderer when compiling, parsing, and producing your design.
-  - _Canvas_ renders your design as pixel graphics.
-  - _SVG_ creates your design from vector graphics, resulting in a number of component elements within the visual to produce the output.
-  - Please refer to the [Performance Considerations](performance#selection-of-renderer) page for further details on potential risks and mitigation approaches when it comes to selecting a renderer.
-  - **Scale to report zoom level** (off by default) can be enabled when Canvas is selected, to compensate for the blurriness Canvas produces at non-100% zoom. When enabled, Deneb multiplies the canvas resolution by the current report zoom level - and, when viewed in the editor, also by the [preview zoom level](#zoom-controls) - so the output stays sharper at higher zoom levels. This won't reach full SVG crispness, but it is a meaningful improvement. The toggle is disabled when SVG is selected.
-- The **Vega > Power BI interactivity** section specifies which interactivity features to enable.
+- The **Tooltips**, **Context menu**, **Cross-filtering**, and **Cross-highlighting** sections specify which interactivity features to enable.
   - As these require some additional setup in your specification, as well as some internal logic to link everything together, you are able to specify whether they should be set up or not.
   - Please refer to the [Interactivity Features](interactivity-overview) and related pages ([Tooltips](interactivity-tooltips) | [Context-Menu](interactivity-context-menu) | [Cross-Filtering](interactivity-selection) | [Cross-Highlighting](interactivity-highlight)) for further details on how to configure these for your specification.
+- The render mode and interactivity settings are also in Power BI's format pane: in the **Rendering** group of the **Rendered visual** card, and on the **Interactivity** card. Both places change the same properties, so a change made in one shows in the other.
 
 ### Column and Measure Completion
 

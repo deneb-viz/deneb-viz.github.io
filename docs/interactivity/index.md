@@ -128,3 +128,7 @@ There are a couple of interactive scenarios we've missed out on above:
 Whilst this section is not as large as the above one, it is still very important to consider.
 
 In defining a specification, you have control over how Vega or Vega-Lite renders the output for interaction events. You may choose to employ dimming or opacity-based effects for non-selected marks, or you may choose to alter their color, or try something completely unique and original. You can read more about how to start working with these approaches on the [Cross-Filtering](interactivity-selection) and [Cross-Highlighting](interactivity-highlight) pages.
+
+## Where to Find the Settings
+
+Each interactivity feature has settings to turn it on or off and adjust how it works. You can find them in the [**Project setup** pane in the Visual Editor](visual-editor#settings-pane), or on the **Interactivity** card in Power BI's format pane. Both places change the same properties, so a change made in one shows in the other.
